@@ -3,183 +3,167 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مبادرة بوصلة | نُجدّد المساحة لأجلك</title>
-  <meta name="description" content="مبادرة بوصلة تحت التطوير والتحسين حالياً لنعود إليكم بتجربة أهدأ وأجمل." />
+  <title>مبادرة بوصلة | الموقع تحت الصيانة</title>
+  <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#46735E" />
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Tajawal & Cairo -->
+  <!-- Google Fonts: Cairo & Tajawal -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
-  <!-- Font Awesome Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Tajawal', 'Cairo', 'sans-serif'],
-            display: ['Cairo', 'sans-serif'],
-          },
-          colors: {
-            sand: {
-              50: '#FAF8F5',
-              100: '#F3EFEA',
-              200: '#E6DFD5',
-            },
-            sage: {
-              50: '#F2F7F4',
-              100: '#E1EDE6',
-              200: '#C3DBD0',
-              500: '#5C8D76',
-              600: '#46735E',
-              700: '#365A4A',
-              800: '#284337',
-            },
-            tealcalm: {
-              500: '#3D8B8B',
-              600: '#2E6F6F',
-            }
-          }
-        }
-      }
-    }
-  </script>
-
   <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
+      min-height: 100vh;
       background-color: #EAE6DF;
       font-family: 'Tajawal', sans-serif;
+      color: #1E293B;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
     }
-    @keyframes softFloat {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-6px) rotate(6deg); }
+
+    .card {
+      width: 100%;
+      max-width: 430px;
+      background: #FAF8F5;
+      border: 1px solid #E6DFD5;
+      border-radius: 32px;
+      box-shadow: 0 20px 50px rgba(40, 67, 55, 0.12);
+      overflow: hidden;
+      text-align: center;
     }
-    .compass-float {
-      animation: softFloat 4s ease-in-out infinite;
+
+    .top-banner {
+      background: linear-gradient(225deg, #365A4A, #46735E, #2E6F6F);
+      color: #FFFFFF;
+      padding: 40px 24px 36px;
+      position: relative;
+      overflow: hidden;
     }
-    .breath-dot {
-      transition: transform 4s cubic-bezier(0.4, 0, 0.2, 1);
+
+    .icon-box {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 16px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      animation: pulse 3s ease-in-out infinite;
+    }
+
+    .brand {
+      font-family: 'Cairo', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .tagline {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .body-content {
+      padding: 34px 26px 30px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #F2F7F4;
+      color: #365A4A;
+      border: 1px solid #C3DBD0;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #D97706;
+      animation: blink 1.6s infinite;
+    }
+
+    h1 {
+      font-family: 'Cairo', sans-serif;
+      font-size: 23px;
+      font-weight: 800;
+      color: #284337;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    p {
+      font-size: 15px;
+      color: #475569;
+      line-height: 1.8;
+      margin-bottom: 26px;
+    }
+
+    .footer {
+      border-top: 1px solid #E6DFD5;
+      padding-top: 16px;
+      font-size: 12px;
+      color: #94A3B8;
+      direction: ltr;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
     }
   </style>
 </head>
-<body class="min-h-screen flex items-center justify-center p-4 text-slate-800">
+<body>
 
-  <main class="w-full max-w-md bg-sand-50 rounded-[2.25rem] shadow-2xl border border-sand-200 overflow-hidden">
-
-    <!-- Top Gradient Banner -->
-    <div class="relative bg-gradient-to-bl from-sage-700 via-sage-600 to-tealcalm-600 text-white p-7 text-center overflow-hidden">
-      <div class="relative z-10 flex flex-col items-center space-y-3">
-        <!-- Compass Logo -->
-        <div class="w-16 h-16 rounded-3xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center shadow-lg compass-float">
-          <i class="fa-regular fa-compass text-3xl text-white"></i>
-        </div>
-
-        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/15 text-xs font-bold backdrop-blur-sm">
-          <i class="fa-solid fa-sparkles text-amber-200"></i> نعمل بهدوء على تحسين التجربة
-        </span>
-
-        <h1 class="font-display font-extrabold text-2xl leading-snug">
-          مبادرة بوصلة تحت الصيانة
-        </h1>
-        <p class="text-sm text-sage-50/90 leading-relaxed max-w-xs">
-          نرتّب الآن تفاصيل مساحتك الآمنة للتوازن وتجديد الطاقة، وسنعود قريباً بحلّة أهدأ وأجمل.
-        </p>
+  <div class="card">
+    <div class="top-banner">
+      <div class="icon-box">
+        <i class="fa-regular fa-compass"></i>
       </div>
-
-      <!-- Decorative Circles -->
-      <div class="w-40 h-40 rounded-full bg-white/10 absolute -bottom-14 -left-10 pointer-events-none"></div>
-      <div class="w-24 h-24 rounded-full bg-tealcalm-500/30 absolute -top-6 -right-4 pointer-events-none"></div>
+      <div class="brand">مبادرة بوصلة</div>
+      <div class="tagline">مساحتك الآمنة للتوازن وتجديد الطاقة</div>
     </div>
 
-    <!-- Content Body -->
-    <div class="p-6 space-y-5">
-
-      <!-- Mini Breathing Pause while waiting -->
-      <div class="bg-white rounded-3xl p-4 border border-sand-200/80 shadow-sm text-center space-y-3">
-        <div class="flex items-center justify-center gap-2 text-sage-800 font-display font-bold text-sm">
-          <i class="fa-solid fa-wind text-sage-600"></i>
-          <span>وقفة تنفس سريعة أثناء انتظارك</span>
-        </div>
-
-        <div class="py-2 flex flex-col items-center justify-center">
-          <div class="w-28 h-28 rounded-full bg-sage-50 border border-dashed border-sage-200 flex items-center justify-center">
-            <div id="mini-circle" class="breath-dot w-16 h-16 rounded-full bg-gradient-to-br from-sage-500 to-tealcalm-500 text-white flex items-center justify-center text-xs font-bold shadow">
-              <span id="mini-text">تنفّس</span>
-            </div>
-          </div>
-        </div>
-
-        <button id="mini-btn" onclick="toggleMiniBreath()" class="px-4 py-2 rounded-xl bg-sage-50 text-sage-800 border border-sage-200 text-xs font-bold hover:bg-sage-100 active:scale-95 transition">
-          ابدأ 12 ثانية من الهدوء
-        </button>
+    <div class="body-content">
+      <div class="status-badge">
+        <span class="dot"></span>
+        <span>قيد التطوير والصيانة</span>
       </div>
 
-      <!-- Positive Quote -->
-      <div class="bg-sand-100/80 rounded-2xl p-4 border border-sand-200/70 text-center space-y-2">
-        <p id="maint-quote" class="text-xs sm:text-sm text-slate-700 font-medium leading-relaxed">
-          «الأشياء الجميلة تنمو بهدوء.. تماماً كما نُعدّ هذه المساحة لتكون رفيقتك في كل خطوة.»
-        </p>
-        <button onclick="nextMaintQuote()" class="text-[11px] font-bold text-sage-700 hover:underline inline-flex items-center gap-1">
-          <i class="fa-solid fa-arrows-rotate"></i> رسالة أخرى
-        </button>
-      </div>
+      <h1>الموقع ما زال تحت الصيانة</h1>
 
-      <!-- Footer -->
-      <div class="pt-1 text-center space-y-1">
-        <div class="inline-flex items-center gap-2 text-xs text-slate-500">
-          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-          <span>الحالة: تحديثات وتحسينات جارية</span>
-        </div>
-        <p class="text-[11px] text-slate-400">bawsala-jo.com • مبادرة بوصلة</p>
-      </div>
+      <p>
+        نعمل حالياً على تجهيز وتطوير الموقع ليظهر بأفضل صورة تليق بكم.<br />
+        نعتذر عن الإزعاج، وسنكون معكم قريباً بإذن الله.
+      </p>
 
+      <div class="footer">bawsala-jo.com</div>
     </div>
-  </main>
+  </div>
 
-  <script>
-    const quotes = [
-      "«الأشياء الجميلة تنمو بهدوء.. تماماً كما نُعدّ هذه المساحة لتكون رفيقتك في كل خطوة.»",
-      "«خذ نفساً عميقاً الآن؛ حتى لحظات الانتظار يمكن أن تكون مساحة للسكينة.»",
-      "«نُجهّز لك مساراً أهدأ وتجربة أعمق.. شكراً لصبرك الجميل.»"
-    ];
-    let qIdx = 0;
-    function nextMaintQuote() {
-      qIdx = (qIdx + 1) % quotes.length;
-      document.getElementById('maint-quote').textContent = quotes[qIdx];
-    }
-
-    let running = false, timer = null;
-    function toggleMiniBreath() {
-      const btn = document.getElementById('mini-btn');
-      const circle = document.getElementById('mini-circle');
-      const txt = document.getElementById('mini-text');
-      if (running) {
-        clearInterval(timer);
-        running = false;
-        circle.style.transform = 'scale(1)';
-        txt.textContent = 'تنفّس';
-        btn.textContent = 'ابدأ 12 ثانية من الهدوء';
-        return;
-      }
-      running = true;
-      btn.textContent = 'إيقاف';
-      const steps = [
-        { label: 'شهيق..', scale: 'scale(1.45)' },
-        { label: 'احبس..', scale: 'scale(1.45)' },
-        { label: 'زفير..', scale: 'scale(1.0)' }
-      ];
-      let i = 0;
-      const runStep = () => {
-        txt.textContent = steps[i].label;
-        circle.style.transform = steps[i].scale;
-        i = (i + 1) % steps.length;
-      };
-      runStep();
-      timer = setInterval(runStep, 4000);
-    }
-  </script>
 </body>
 </html>
