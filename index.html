@@ -3,21 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مبادرة بوصلة | مساحتك لتجديد الطاقة والهدوء</title>
-  <meta name="description" content="مبادرة بوصلة: مساحتك لتجديد الطاقة والهدوء. تمارين تنفس، قرآن كريم وموسيقى هادئة، قراءة، ومسار رياضي 2 كم." />
+  <title>مبادرة بوصلة | نُجدّد المساحة لأجلك</title>
+  <meta name="description" content="مبادرة بوصلة تحت التطوير والتحسين حالياً لنعود إليكم بتجربة أهدأ وأجمل." />
   <meta name="theme-color" content="#46735E" />
-  <meta property="og:title" content="مبادرة بوصلة" />
-  <meta property="og:description" content="مساحتك الآمنة للتوازن وتجديد الطاقة" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://bawsala-jo.com/" />
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Tajawal & Cairo -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
-  <!-- Real, scannable QR code generator -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
@@ -34,7 +28,6 @@
               50: '#FAF8F5',
               100: '#F3EFEA',
               200: '#E6DFD5',
-              300: '#D4C8B8',
             },
             sage: {
               50: '#F2F7F4',
@@ -59,1174 +52,134 @@
     body {
       background-color: #EAE6DF;
       font-family: 'Tajawal', sans-serif;
-      -webkit-tap-highlight-color: transparent;
     }
-
-    /* Smooth tab transitions */
-    .tab-section {
-      display: none;
-      animation: fadeIn 0.35s ease-out;
+    @keyframes softFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(6deg); }
     }
-    .tab-section.active {
-      display: block;
+    .compass-float {
+      animation: softFloat 4s ease-in-out infinite;
     }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Breathing Circle Animation */
-    .breath-circle {
-      transition: transform 4s cubic-bezier(0.4, 0, 0.2, 1), background-color 1.5s ease, box-shadow 1.5s ease;
-    }
-
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 4px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #FAF8F5;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #C3DBD0;
-      border-radius: 10px;
-    }
-
-    /* Pulse ring for compass icon */
-    @keyframes softPulse {
-      0%, 100% { transform: scale(1); opacity: 0.9; }
-      50% { transform: scale(1.06); opacity: 1; }
-    }
-    .compass-pulse {
-      animation: softPulse 3.5s infinite ease-in-out;
+    .breath-dot {
+      transition: transform 4s cubic-bezier(0.4, 0, 0.2, 1);
     }
   </style>
 </head>
-<body class="min-h-screen flex justify-center items-start sm:py-6 text-slate-800">
+<body class="min-h-screen flex items-center justify-center p-4 text-slate-800">
 
-  <!-- Mobile App Container -->
-  <div class="w-full max-w-md bg-sand-50 min-h-screen sm:min-h-[840px] sm:rounded-[2.25rem] sm:shadow-2xl sm:border sm:border-sand-200 flex flex-col relative overflow-hidden">
+  <main class="w-full max-w-md bg-sand-50 rounded-[2.25rem] shadow-2xl border border-sand-200 overflow-hidden">
 
-    <!-- Top Header -->
-    <header class="bg-white/80 backdrop-blur-md sticky top-0 z-30 px-5 py-3.5 border-b border-sand-200/70 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sage-500 to-tealcalm-600 text-white flex items-center justify-center shadow-md compass-pulse">
-          <i class="fa-regular fa-compass text-xl"></i>
+    <!-- Top Gradient Banner -->
+    <div class="relative bg-gradient-to-bl from-sage-700 via-sage-600 to-tealcalm-600 text-white p-7 text-center overflow-hidden">
+      <div class="relative z-10 flex flex-col items-center space-y-3">
+        <!-- Compass Logo -->
+        <div class="w-16 h-16 rounded-3xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center shadow-lg compass-float">
+          <i class="fa-regular fa-compass text-3xl text-white"></i>
         </div>
-        <div>
-          <h1 class="font-display font-bold text-lg text-sage-800 leading-tight">مبادرة بوصلة</h1>
-          <p class="text-xs text-slate-500">مساحتك الآمنة للتوازن وتجديد الطاقة</p>
-        </div>
+
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/15 text-xs font-bold backdrop-blur-sm">
+          <i class="fa-solid fa-sparkles text-amber-200"></i> نعمل بهدوء على تحسين التجربة
+        </span>
+
+        <h1 class="font-display font-extrabold text-2xl leading-snug">
+          مبادرة بوصلة تحت الصيانة
+        </h1>
+        <p class="text-sm text-sage-50/90 leading-relaxed max-w-xs">
+          نرتّب الآن تفاصيل مساحتك الآمنة للتوازن وتجديد الطاقة، وسنعود قريباً بحلّة أهدأ وأجمل.
+        </p>
       </div>
 
-      <!-- QR Button -->
-      <button onclick="toggleQRModal(true)" class="p-2.5 rounded-xl bg-sage-50 text-sage-700 hover:bg-sage-100 active:scale-95 transition flex items-center gap-1.5 text-xs font-bold border border-sage-200/70" title="رمز QR للمسار">
-        <i class="fa-solid fa-qrcode text-base"></i>
-        <span>QR المسار</span>
-      </button>
-    </header>
+      <!-- Decorative Circles -->
+      <div class="w-40 h-40 rounded-full bg-white/10 absolute -bottom-14 -left-10 pointer-events-none"></div>
+      <div class="w-24 h-24 rounded-full bg-tealcalm-500/30 absolute -top-6 -right-4 pointer-events-none"></div>
+    </div>
 
-    <!-- Main Scrollable Content -->
-    <main class="flex-1 overflow-y-auto pb-28 px-4 pt-4 space-y-5">
+    <!-- Content Body -->
+    <div class="p-6 space-y-5">
 
-      <!-- ========================================================= -->
-      <!-- SECTION 1: الرئيسية (HOME & POSITIVE ENERGY)               -->
-      <!-- ========================================================= -->
-      <section id="tab-home" class="tab-section active space-y-5">
-
-        <!-- Hero Banner -->
-        <div class="relative rounded-3xl bg-gradient-to-bl from-sage-700 via-sage-600 to-tealcalm-600 text-white p-6 shadow-lg overflow-hidden">
-          <div class="relative z-10 space-y-2.5">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-medium backdrop-blur-sm">
-              <i class="fa-solid fa-leaf text-emerald-200"></i> أهلاً بك في بوصلة
-            </span>
-            <h2 class="font-display font-bold text-2xl leading-snug">خذ نفساً عميقاً.. واستعد توازنك</h2>
-            <p class="text-sm text-sage-50/90 leading-relaxed">
-              منصة تفاعلية ترافقك في المسار الرياضي وفي يومك، لتمنحك لحظات من الهدوء، التنفس العميق، والمحتوى الملهم بدون أي تعقيد.
-            </p>
-            <div class="pt-2 flex gap-2.5">
-              <button onclick="switchTab('relax')" class="px-4 py-2.5 rounded-xl bg-white text-sage-800 font-bold text-xs shadow hover:bg-sand-50 active:scale-95 transition flex items-center gap-1.5">
-                <i class="fa-solid fa-wind text-sage-600"></i> ابدأ تمرين التنفس
-              </button>
-              <button onclick="switchTab('trail')" class="px-4 py-2.5 rounded-xl bg-sage-800/40 text-white border border-white/25 font-bold text-xs hover:bg-sage-800/60 active:scale-95 transition flex items-center gap-1.5">
-                <i class="fa-solid fa-route"></i> المسار الرياضي
-              </button>
-            </div>
-          </div>
-          <!-- Decorative Circles -->
-          <div class="w-40 h-40 rounded-full bg-white/10 absolute -bottom-12 -left-10 pointer-events-none"></div>
-          <div class="w-24 h-24 rounded-full bg-tealcalm-500/30 absolute -top-6 -left-4 pointer-events-none"></div>
+      <!-- Mini Breathing Pause while waiting -->
+      <div class="bg-white rounded-3xl p-4 border border-sand-200/80 shadow-sm text-center space-y-3">
+        <div class="flex items-center justify-center gap-2 text-sage-800 font-display font-bold text-sm">
+          <i class="fa-solid fa-wind text-sage-600"></i>
+          <span>وقفة تنفس سريعة أثناء انتظارك</span>
         </div>
 
-        <!-- Positive Daily Message Card -->
-        <div class="bg-white rounded-3xl p-5 shadow-sm border border-sand-200/80 space-y-3.5">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center">
-                <i class="fa-solid fa-sun"></i>
-              </span>
-              <h3 class="font-display font-bold text-base text-slate-800">رسالة بوصلة الإيجابية</h3>
-            </div>
-            <span id="quote-counter" class="text-xs font-medium text-slate-400 bg-sand-100 px-2.5 py-1 rounded-full">1 / 8</span>
-          </div>
-
-          <div class="bg-sand-50 rounded-2xl p-4 border border-sand-200/60 min-h-[105px] flex items-center">
-            <p id="positive-quote-text" class="text-slate-700 font-medium text-base leading-relaxed transition-opacity duration-300">
-              "لا بأس أن تبطئ خطواتك قليلاً؛ الأهم أن تواصل السير في الاتجاه الذي يمنح روحك السلام."
-            </p>
-          </div>
-
-          <div class="flex items-center gap-2.5 pt-1">
-            <button onclick="nextPositiveQuote()" class="flex-1 py-2.5 px-4 rounded-xl bg-sage-600 text-white font-bold text-xs hover:bg-sage-700 active:scale-95 transition flex items-center justify-center gap-2 shadow-sm">
-              <i class="fa-solid fa-arrows-rotate"></i> رسالة جديدة
-            </button>
-            <button onclick="copyCurrentQuote()" class="py-2.5 px-4 rounded-xl bg-sand-100 text-slate-700 font-bold text-xs hover:bg-sand-200 active:scale-95 transition flex items-center justify-center gap-1.5">
-              <i class="fa-regular fa-copy"></i> نسخ
-            </button>
-          </div>
-        </div>
-
-        <!-- Quick Access Grid -->
-        <div class="space-y-2.5">
-          <h3 class="font-display font-bold text-sm text-slate-600 px-1">استكشف أقسام المبادرة</h3>
-          <div class="grid grid-cols-2 gap-3">
-            <!-- Card 1 -->
-            <button onclick="switchTab('relax')" class="bg-white p-4 rounded-2xl border border-sand-200/80 shadow-sm hover:border-sage-400 transition text-right space-y-2 active:scale-98">
-              <div class="w-10 h-10 rounded-xl bg-sage-100 text-sage-700 flex items-center justify-center text-lg">
-                <i class="fa-solid fa-lungs"></i>
-              </div>
-              <div>
-                <h4 class="font-display font-bold text-sm text-slate-800">تمارين التنفس</h4>
-                <p class="text-xs text-slate-500 mt-0.5">شهيق وزفير موجه لتهدئة التوتر</p>
-              </div>
-            </button>
-
-            <!-- Card 2 -->
-            <button onclick="switchTab('relax'); setTimeout(() => scrollToAudio(), 100)" class="bg-white p-4 rounded-2xl border border-sand-200/80 shadow-sm hover:border-sage-400 transition text-right space-y-2 active:scale-98">
-              <div class="w-10 h-10 rounded-xl bg-teal-50 text-tealcalm-600 flex items-center justify-center text-lg">
-                <i class="fa-solid fa-headphones"></i>
-              </div>
-              <div>
-                <h4 class="font-display font-bold text-sm text-slate-800">القرآن والموسيقى</h4>
-                <p class="text-xs text-slate-500 mt-0.5">قسم القرآن وقسم الموسيقى منفصلان</p>
-              </div>
-            </button>
-
-            <!-- Card 3 -->
-            <button onclick="switchTab('read')" class="bg-white p-4 rounded-2xl border border-sand-200/80 shadow-sm hover:border-sage-400 transition text-right space-y-2 active:scale-98">
-              <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center text-lg">
-                <i class="fa-solid fa-book-open"></i>
-              </div>
-              <div>
-                <h4 class="font-display font-bold text-sm text-slate-800">القراءة والاستماع</h4>
-                <p class="text-xs text-slate-500 mt-0.5">كتاب 48 قاعدة للقوة (قراءة وصوت)</p>
-              </div>
-            </button>
-
-            <!-- Card 4 -->
-            <button onclick="switchTab('trail')" class="bg-white p-4 rounded-2xl border border-sand-200/80 shadow-sm hover:border-sage-400 transition text-right space-y-2 active:scale-98">
-              <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-lg">
-                <i class="fa-solid fa-person-biking"></i>
-              </div>
-              <div>
-                <h4 class="font-display font-bold text-sm text-slate-800">المسار (2 كم)</h4>
-                <p class="text-xs text-slate-500 mt-0.5">مشي ودراجات من A إلى B</p>
-              </div>
-            </button>
-          </div>
-        </div>
-
-      </section>
-
-      <!-- ========================================================= -->
-      <!-- SECTION 2: الراحة وتجديد الطاقة (RELAXATION & AUDIO)        -->
-      <!-- ========================================================= -->
-      <section id="tab-relax" class="tab-section space-y-5">
-
-        <!-- Interactive Breathing Card -->
-        <div class="bg-white rounded-3xl p-5 shadow-sm border border-sand-200/80 space-y-4">
-          <div class="flex items-center justify-between">
-            <div>
-              <h2 class="font-display font-bold text-lg text-sage-800">تمرين التنفس الموجه</h2>
-              <p class="text-xs text-slate-500">اتبع حركة الدائرة لتنظيم أنفاسك واستعادة هدوئك</p>
-            </div>
-            <span class="w-9 h-9 rounded-xl bg-sage-100 text-sage-700 flex items-center justify-center">
-              <i class="fa-solid fa-wind"></i>
-            </span>
-          </div>
-
-          <!-- Breathing Mode Selector -->
-          <div class="grid grid-cols-2 gap-2 bg-sand-100 p-1.5 rounded-2xl">
-            <button id="mode-balance" onclick="setBreathingMode('balance')" class="py-2 px-3 rounded-xl text-xs font-bold bg-white text-sage-800 shadow-sm transition">
-              توازن سريع (4-4-4)
-            </button>
-            <button id="mode-deep" onclick="setBreathingMode('deep')" class="py-2 px-3 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-800 transition">
-              استرخاء عميق (4-7-8)
-            </button>
-          </div>
-
-          <!-- Visual Breathing Circle -->
-          <div class="py-6 flex flex-col items-center justify-center relative">
-            <div class="w-52 h-52 rounded-full bg-sage-50 border-2 border-dashed border-sage-200 flex items-center justify-center relative">
-              <div id="breath-circle" class="breath-circle w-28 h-28 rounded-full bg-gradient-to-br from-sage-500 to-tealcalm-500 text-white flex flex-col items-center justify-center shadow-lg">
-                <span id="breath-phase" class="font-display font-bold text-base">مستعد؟</span>
-                <span id="breath-timer" class="text-xs opacity-90 mt-0.5">اضغط ابدأ</span>
-              </div>
-            </div>
-            <p id="breath-hint" class="text-xs text-slate-500 mt-4 text-center max-w-xs">
-              شهيق من الأنف 4 ثوانٍ • حبس النفس 4 ثوانٍ • زفير بطيء 4 ثوانٍ
-            </p>
-          </div>
-
-          <!-- Breathing Controls -->
-          <div class="flex gap-2.5">
-            <button id="breath-start-btn" onclick="toggleBreathing()" class="flex-1 py-3 rounded-2xl bg-sage-600 text-white font-bold text-sm hover:bg-sage-700 active:scale-95 transition flex items-center justify-center gap-2 shadow-sm">
-              <i class="fa-solid fa-play"></i> ابدأ التمرين
-            </button>
-            <button onclick="resetBreathing()" aria-label="إيقاف التمرين" class="px-4 py-3 rounded-2xl bg-sand-100 text-slate-600 font-bold text-sm hover:bg-sand-200 active:scale-95 transition">
-              <i class="fa-solid fa-stop"></i>
-            </button>
-          </div>
-        </div>
-
-        <!-- Audio Player Section: Separated into Quran & Music -->
-        <div id="audio-player-card" class="space-y-4">
-
-          <!-- Top Switcher between Section 1 (Quran) and Section 2 (Music) -->
-          <div class="bg-white rounded-3xl p-4 shadow-sm border border-sand-200/80 space-y-3">
-            <div class="flex items-center justify-between">
-              <div>
-                <h2 class="font-display font-bold text-lg text-sage-800">الاستماع الصوتي المنظّم</h2>
-                <p class="text-xs text-slate-500">اختر القسم المطلوب: القرآن الكريم أو الموسيقى الهادئة</p>
-              </div>
-              <span class="w-9 h-9 rounded-xl bg-teal-50 text-tealcalm-600 flex items-center justify-center">
-                <i class="fa-solid fa-layer-group"></i>
-              </span>
-            </div>
-
-            <div class="grid grid-cols-2 gap-2 bg-sand-100 p-1.5 rounded-2xl">
-              <button id="media-cat-quran" type="button" onclick="switchMediaCategory('quran')" class="py-2.5 px-3 rounded-xl text-xs font-bold bg-white text-sage-800 shadow-sm transition flex items-center justify-center gap-1.5">
-                <i class="fa-solid fa-book-quran text-sage-700"></i>
-                <span>القسم الأول: القرآن</span>
-              </button>
-              <button id="media-cat-music" type="button" onclick="switchMediaCategory('music')" class="py-2.5 px-3 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-800 transition flex items-center justify-center gap-1.5">
-                <i class="fa-solid fa-music text-tealcalm-600"></i>
-                <span>القسم الثاني: الموسيقى</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Shared Active Track Player Box -->
-          <div class="bg-white rounded-3xl p-5 shadow-sm border border-sand-200/80 space-y-4">
-            <div class="bg-gradient-to-br from-sage-800 to-tealcalm-600 text-white rounded-2xl p-4 space-y-3 shadow-md">
-              <div class="rounded-xl overflow-hidden aspect-video bg-black/60 w-full"><div id="yt-main"></div></div>
-              <div class="flex items-center justify-between gap-2">
-                <div class="space-y-0.5 min-w-0">
-                  <span id="track-badge" class="inline-block text-[11px] px-2.5 py-0.5 rounded-md bg-white/15 text-emerald-100 font-bold">القسم الأول: القرآن الكريم</span>
-                  <h4 id="track-title" class="font-display font-bold text-base pt-1 truncate">جارٍ التحميل...</h4>
-                  <p id="track-subtitle" class="text-xs text-white/80 truncate">مبادرة بوصلة</p>
-                </div>
-                <button id="main-play-btn" aria-label="تشغيل / إيقاف" onclick="toggleAudioPlay()" class="w-12 h-12 rounded-full bg-white text-sage-800 flex items-center justify-center text-lg shadow-lg hover:scale-105 active:scale-95 transition shrink-0">
-                  <i class="fa-solid fa-play ml-0.5"></i>
-                </button>
-              </div>
-
-              <!-- Real progress / seek -->
-              <div class="space-y-1" dir="ltr">
-                <input id="audio-seek" type="range" min="0" max="1000" value="0" aria-label="التقدم في التشغيل"
-                       oninput="seekAudio(this.value)" class="w-full h-1.5 accent-emerald-300 cursor-pointer" />
-                <div class="flex justify-between text-[11px] text-white/75">
-                  <span id="audio-current-time">00:00</span>
-                  <span id="audio-duration">--:--</span>
-                </div>
-              </div>
-
-              <!-- Prev / Next / Volume -->
-              <div class="flex items-center justify-between gap-3" dir="ltr">
-                <div class="flex items-center gap-2">
-                  <button onclick="prevTrack()" aria-label="المقطع السابق" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 active:scale-95 transition"><i class="fa-solid fa-backward-step"></i></button>
-                  <button onclick="nextTrack()" aria-label="المقطع التالي" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 active:scale-95 transition"><i class="fa-solid fa-forward-step"></i></button>
-                </div>
-                <div class="flex items-center gap-2 flex-1 max-w-[150px]">
-                  <i class="fa-solid fa-volume-low text-white/80 text-xs"></i>
-                  <input id="audio-volume" type="range" min="0" max="100" value="80" aria-label="مستوى الصوت"
-                         oninput="setAudioVolume(this.value)" class="w-full h-1 accent-emerald-300 cursor-pointer" />
-                </div>
-              </div>
-            </div>
-
-            <!-- SECTION 1 BOX: القرآن الكريم -->
-            <div id="quran-panel" class="space-y-2.5 pt-1">
-              <div class="flex items-center justify-between px-1">
-                <span class="font-display font-bold text-sm text-sage-800 flex items-center gap-1.5">
-                  <i class="fa-solid fa-book-quran text-sage-600"></i>
-                  <span>القسم الأول: القرآن الكريم</span>
-                </span>
-                <span id="quran-count-badge" class="text-[11px] font-bold bg-sage-50 text-sage-700 border border-sage-200 px-2.5 py-0.5 rounded-full">0 تلاوة</span>
-              </div>
-              <div id="quran-track-list" class="space-y-2"></div>
-            </div>
-
-            <!-- SECTION 2 BOX: الموسيقى الهادئة -->
-            <div id="music-panel" class="hidden space-y-2.5 pt-1">
-              <div class="flex items-center justify-between px-1">
-                <span class="font-display font-bold text-sm text-tealcalm-600 flex items-center gap-1.5">
-                  <i class="fa-solid fa-music text-tealcalm-500"></i>
-                  <span>القسم الثاني: الموسيقى الهادئة</span>
-                </span>
-                <span id="music-count-badge" class="text-[11px] font-bold bg-teal-50 text-tealcalm-600 border border-teal-200 px-2.5 py-0.5 rounded-full">0 مقطع</span>
-              </div>
-              <div id="music-track-list" class="space-y-2"></div>
-            </div>
-          </div>
-
-        </div>
-
-      </section>
-
-      <!-- ========================================================= -->
-      <!-- SECTION 3: القراءة والاستماع (READING & LISTENING)         -->
-      <!-- ========================================================= -->
-      <section id="tab-read" class="tab-section space-y-5">
-
-        <!-- Book Header Card -->
-        <div class="bg-white rounded-3xl p-5 shadow-sm border border-sand-200/80 space-y-4">
-          <div class="flex gap-4 items-center">
-            <!-- Stylized Book Cover -->
-            <div class="w-20 h-28 rounded-2xl bg-gradient-to-b from-amber-800 to-stone-900 text-amber-100 p-2.5 flex flex-col justify-between shadow-md shrink-0 border border-amber-500/30">
-              <span class="text-[9px] uppercase tracking-wider text-amber-300/80 text-center">ملخص معرفي</span>
-              <div class="text-center">
-                <div class="font-display font-extrabold text-lg leading-none text-amber-300">48</div>
-                <div class="text-[10px] font-bold mt-1 leading-tight">قاعدة للقوة</div>
-              </div>
-              <div class="w-6 h-0.5 bg-amber-400/50 mx-auto rounded"></div>
-            </div>
-
-            <div class="space-y-1.5">
-              <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">الوعي الذاتي والتفكير</span>
-              <h2 class="font-display font-bold text-lg text-slate-800 leading-snug">كتاب «48 قاعدة للقوة»</h2>
-              <p class="text-xs text-slate-500 leading-relaxed">
-                أهم الأفكار والدروس المستفادة لتعزيز الوعي الذاتي وفهم العلاقات الإنسانية بإيجابية.
-              </p>
-            </div>
-          </div>
-
-          <!-- Mode Switcher: Reading vs Audio Listening -->
-          <div class="grid grid-cols-2 gap-2 bg-sand-100 p-1.5 rounded-2xl">
-            <button id="book-mode-read" onclick="setBookMode('read')" class="py-2 px-3 rounded-xl text-xs font-bold bg-white text-sage-800 shadow-sm transition flex items-center justify-center gap-1.5">
-              <i class="fa-solid fa-book-open text-amber-700"></i> القراءة الإلكترونية
-            </button>
-            <button id="book-mode-listen" onclick="setBookMode('listen')" class="py-2 px-3 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-800 transition flex items-center justify-center gap-1.5">
-              <i class="fa-solid fa-volume-high text-sage-700"></i> الاستماع الصوتي
-            </button>
-          </div>
-
-          <!-- Chapter Selector -->
-          <div class="flex gap-2 overflow-x-auto pb-1">
-            <button onclick="selectChapter(0)" id="chap-btn-0" class="chap-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-sage-600 text-white transition">
-              القاعدة 1: التقدير والاحترام
-            </button>
-            <button onclick="selectChapter(1)" id="chap-btn-1" class="chap-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-sand-100 text-slate-700 hover:bg-sand-200 transition">
-              القاعدة 4: قوة الصمت
-            </button>
-            <button onclick="selectChapter(2)" id="chap-btn-2" class="chap-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-sand-100 text-slate-700 hover:bg-sand-200 transition">
-              القاعدة 9: الفعل لا الجدال
-            </button>
-          </div>
-
-          <!-- READING VIEW -->
-          <div id="book-read-view" class="space-y-3">
-            <!-- Font Size Controls -->
-            <div class="flex items-center justify-between bg-sand-50 px-3.5 py-2 rounded-xl border border-sand-200/60">
-              <span class="text-xs text-slate-500 font-medium">حجم خط القراءة:</span>
-              <div class="flex items-center gap-2">
-                <button onclick="changeReaderFont(-1)" class="w-7 h-7 rounded-lg bg-white border border-sand-200 text-slate-700 font-bold text-xs hover:bg-sand-100">أ-</button>
-                <button onclick="changeReaderFont(1)" class="w-7 h-7 rounded-lg bg-white border border-sand-200 text-slate-700 font-bold text-xs hover:bg-sand-100">أ+</button>
-              </div>
-            </div>
-
-            <article class="bg-sand-50/80 rounded-2xl p-4 border border-sand-200/70 space-y-3">
-              <h3 id="chapter-title" class="font-display font-bold text-base text-sage-800">القاعدة 1: احترم مقام من هم أعلى منك خبرة</h3>
-              <p id="chapter-body" class="text-slate-700 text-sm leading-loose">
-                في بيئة العمل والحياة، الذكاء الاجتماعي يعني أن تبرز مهاراتك دون أن تشعر الآخرين بالتهديد أو الانتقاص. عندما تمنح من حولك التقدير المستحق وتشاركهم النجاح، فإنك تبني جسوراً من الثقة وتفتح لنفسك أبواب التعاون والنمو المستمر بهدوء وحكمة.
-              </p>
-              <div class="p-3 rounded-xl bg-sage-50 border border-sage-200/70 text-xs text-sage-800 flex items-start gap-2">
-                <i class="fa-solid fa-lightbulb text-amber-500 mt-0.5"></i>
-                <span id="chapter-takeaway"><strong>خلاصة بوصلة:</strong> تواضعك مع إنجازك يزيدك قوة واحتراماً في قلوب الناس.</span>
-              </div>
-            </article>
-          </div>
-
-          <!-- LISTENING (AUDIOBOOK) VIEW -->
-          <div id="book-listen-view" class="hidden space-y-4">
-            <div class="bg-sand-100 rounded-2xl p-5 text-center space-y-3 border border-sand-200">
-              <div class="w-14 h-14 rounded-2xl bg-sage-600 text-white mx-auto flex items-center justify-center text-2xl shadow">
-                <i class="fa-solid fa-podcast"></i>
-              </div>
-              <div>
-                <h4 id="audio-book-title" class="font-display font-bold text-base text-slate-800">القاعدة 1: احترم مقام من هم أعلى منك خبرة</h4>
-                <p class="text-xs text-slate-500 mt-0.5">نسخة صوتية مخصصة للاستماع أثناء المشي</p>
-              </div>
-
-              <div class="flex items-center justify-center gap-3 pt-2">
-                <button id="tts-play-btn" onclick="toggleBookSpeech()" class="px-5 py-2.5 rounded-xl bg-sage-600 text-white font-bold text-xs hover:bg-sage-700 active:scale-95 transition flex items-center gap-2 shadow">
-                  <i class="fa-solid fa-play"></i> استمع الآن
-                </button>
-                <button onclick="cycleSpeechRate()" id="tts-rate-btn" class="px-3.5 py-2.5 rounded-xl bg-white border border-sand-300 text-slate-700 font-bold text-xs hover:bg-sand-50">
-                  السرعة: 1.0x
-                </button>
-              </div>
-            </div>
-
-            <!-- Explainer video (auto-detected or set via BOOK_VIDEO_ID) -->
-            <div id="book-video-wrap" class="hidden space-y-2">
-              <h4 id="book-video-title" class="font-display font-bold text-sm text-slate-800">شرح الكتاب</h4>
-              <div class="rounded-2xl overflow-hidden aspect-video bg-black/60 w-full"><div id="yt-book"></div></div>
-              <p class="text-[11px] text-slate-400">يُشغَّل داخل الموقع، ولا يتم تحميل الفيديو إلا عند الضغط عليه.</p>
-            </div>
-          </div>
-
-          <!-- Copyright Notice -->
-          <p class="text-[11px] text-slate-400 text-center leading-relaxed">
-            <i class="fa-solid fa-shield-halved ml-1"></i>
-            يتم عرض ملخصات معرفية وتعليمية مختارة لكتاب «48 قاعدة للقوة» بما يتوافق مع حقوق الملكية الفكرية.
-          </p>
-        </div>
-
-      </section>
-
-      <!-- ========================================================= -->
-      <!-- SECTION 4: المسار الرياضي (2 KM TRAIL A -> B)              -->
-      <!-- ========================================================= -->
-      <section id="tab-trail" class="tab-section space-y-5">
-
-        <!-- Trail Overview & Activity Selector -->
-        <div class="bg-white rounded-3xl p-5 shadow-sm border border-sand-200/80 space-y-4">
-          <div class="flex items-center justify-between">
-            <div>
-              <h2 class="font-display font-bold text-lg text-sage-800">المسار الرياضي (2 كم)</h2>
-              <p class="text-xs text-slate-500">من نقطة البداية (A) إلى نقطة النهاية (B)</p>
-            </div>
-            <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 font-bold text-xs border border-emerald-200">
-              2.0 KM
-            </span>
-          </div>
-
-          <!-- Activity Type Toggle -->
-          <div class="grid grid-cols-2 gap-2.5">
-            <button id="act-walk" onclick="setTrailActivity('walk')" class="p-3 rounded-2xl border-2 border-sage-600 bg-sage-50 text-sage-800 flex items-center justify-center gap-2 font-bold text-xs transition">
-              <i class="fa-solid fa-person-walking text-base text-sage-600"></i>
-              <span>المشي</span>
-            </button>
-            <button id="act-bike" onclick="setTrailActivity('bike')" class="p-3 rounded-2xl border-2 border-sand-200 bg-white text-slate-600 flex items-center justify-center gap-2 font-bold text-xs hover:border-sage-300 transition">
-              <i class="fa-solid fa-bicycle text-base text-tealcalm-600"></i>
-              <span>ركوب الدراجة</span>
-            </button>
-          </div>
-
-          <!-- Live Activity Stopwatch -->
-          <div class="bg-sand-50 rounded-2xl p-4 border border-sand-200/80 flex items-center justify-between">
-            <div>
-              <span class="text-[11px] text-slate-500 block">مؤقت النشاط الحالي</span>
-              <span id="trail-stopwatch" class="font-display font-extrabold text-2xl text-slate-800 tracking-wider">00:00</span>
-            </div>
-            <div class="flex gap-2">
-              <button id="trail-timer-btn" onclick="toggleTrailTimer()" class="px-4 py-2.5 rounded-xl bg-sage-600 text-white font-bold text-xs hover:bg-sage-700 active:scale-95 transition flex items-center gap-1.5 shadow-sm">
-                <i class="fa-solid fa-play"></i> ابدأ
-              </button>
-              <button onclick="resetTrailTimer()" class="p-2.5 rounded-xl bg-white border border-sand-200 text-slate-600 hover:bg-sand-100 transition">
-                <i class="fa-solid fa-rotate-left"></i>
-              </button>
-            </div>
-          </div>
-
-          <!-- Interactive A -> B Route Map -->
-          <div class="space-y-3 pt-1">
-            <div class="flex items-center justify-between text-xs font-bold text-slate-600">
-              <span>محطات المسار (اضغط على المحطة لعرض الإرشاد)</span>
-              <span id="selected-km-label" class="text-sage-700">0.0 كم</span>
-            </div>
-
-            <!-- Visual Progress Track -->
-            <div class="relative py-4 px-2">
-              <div class="h-2 bg-sand-200 rounded-full w-full relative">
-                <div id="trail-progress-fill" class="h-full bg-gradient-to-l from-sage-500 to-tealcalm-500 rounded-full transition-all duration-500" style="width: 8%;"></div>
-              </div>
-
-              <!-- 5 Checkpoints -->
-              <div class="flex justify-between items-center relative -mt-5">
-                <button onclick="selectCheckpoint(0)" class="cp-dot w-8 h-8 rounded-full bg-sage-600 text-white font-bold text-xs flex items-center justify-center shadow ring-4 ring-white transition">A</button>
-                <button onclick="selectCheckpoint(1)" class="cp-dot w-8 h-8 rounded-full bg-white border-2 border-sand-300 text-slate-600 font-bold text-[11px] flex items-center justify-center shadow-sm transition">0.5</button>
-                <button onclick="selectCheckpoint(2)" class="cp-dot w-8 h-8 rounded-full bg-white border-2 border-sand-300 text-slate-600 font-bold text-[11px] flex items-center justify-center shadow-sm transition">1.0</button>
-                <button onclick="selectCheckpoint(3)" class="cp-dot w-8 h-8 rounded-full bg-white border-2 border-sand-300 text-slate-600 font-bold text-[11px] flex items-center justify-center shadow-sm transition">1.5</button>
-                <button onclick="selectCheckpoint(4)" class="cp-dot w-8 h-8 rounded-full bg-white border-2 border-sand-300 text-slate-600 font-bold text-xs flex items-center justify-center shadow-sm transition">B</button>
-              </div>
-            </div>
-
-            <!-- Checkpoint Tip Card -->
-            <div id="checkpoint-card" class="bg-sage-50 rounded-2xl p-4 border border-sage-200/80 space-y-1.5">
-              <div class="flex items-center justify-between">
-                <span id="cp-title" class="font-display font-bold text-sm text-sage-800">نقطة البداية (A) - الانطلاق بطاقة إيجابية</span>
-                <span id="cp-dist" class="text-xs font-bold text-sage-600 bg-white px-2 py-0.5 rounded-md">0.0 كم</span>
-              </div>
-              <p id="cp-desc" class="text-xs text-slate-600 leading-relaxed">
-                افرد كتفيك، خذ نفساً عميقاً، واترك هموم اليوم خلفك. استمتع بكل خطوة أو دورة عجلة في هذا المسار.
-              </p>
+        <div class="py-2 flex flex-col items-center justify-center">
+          <div class="w-28 h-28 rounded-full bg-sage-50 border border-dashed border-sage-200 flex items-center justify-center">
+            <div id="mini-circle" class="breath-dot w-16 h-16 rounded-full bg-gradient-to-br from-sage-500 to-tealcalm-500 text-white flex items-center justify-center text-xs font-bold shadow">
+              <span id="mini-text">تنفّس</span>
             </div>
           </div>
         </div>
 
-      </section>
-
-    </main>
-
-    <!-- ========================================================= -->
-    <!-- BOTTOM STICKY NAVIGATION BAR                              -->
-    <!-- ========================================================= -->
-    <nav class="bg-white/95 backdrop-blur-md border-t border-sand-200 px-2 py-2 sticky bottom-0 z-30 grid grid-cols-4 gap-1">
-      <button onclick="switchTab('home')" id="nav-home" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-sage-700 bg-sage-50 font-bold transition">
-        <i class="fa-solid fa-house text-base mb-1"></i>
-        <span class="text-[11px]">الرئيسية</span>
-      </button>
-
-      <button onclick="switchTab('relax')" id="nav-relax" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-500 hover:text-sage-700 font-medium transition">
-        <i class="fa-solid fa-spa text-base mb-1"></i>
-        <span class="text-[11px]">الراحة والصوت</span>
-      </button>
-
-      <button onclick="switchTab('read')" id="nav-read" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-500 hover:text-sage-700 font-medium transition">
-        <i class="fa-solid fa-book-open text-base mb-1"></i>
-        <span class="text-[11px]">القراءة</span>
-      </button>
-
-      <button onclick="switchTab('trail')" id="nav-trail" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-500 hover:text-sage-700 font-medium transition">
-        <i class="fa-solid fa-route text-base mb-1"></i>
-        <span class="text-[11px]">المسار 2كم</span>
-      </button>
-    </nav>
-
-    <!-- ========================================================= -->
-    <!-- QR CODE MODAL (FOR TRAIL SIGNAGE)                         -->
-    <!-- ========================================================= -->
-    <div id="qr-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-      <div class="bg-white rounded-3xl max-w-xs w-full p-6 text-center space-y-4 shadow-2xl animate-[fadeIn_0.25s_ease-out]">
-        <div class="flex justify-between items-center">
-          <span class="text-xs font-bold text-sage-700 bg-sage-50 px-3 py-1 rounded-full">لوحات المسار الرياضي</span>
-          <button onclick="toggleQRModal(false)" aria-label="إغلاق" class="w-8 h-8 rounded-full bg-sand-100 text-slate-600 hover:bg-sand-200 flex items-center justify-center">
-            <i class="fa-solid fa-xmark"></i>
-          </button>
-        </div>
-
-        <div class="space-y-1">
-          <h3 class="font-display font-bold text-lg text-slate-800">امسح الرمز للوصول السريع</h3>
-          <p class="text-xs text-slate-500">يُوضع هذا الرمز على لوحات المسار (A - B) للدخول المباشر دون تسجيل</p>
-        </div>
-
-        <!-- Real QR code (rendered by JS) -->
-        <div class="p-4 bg-sand-50 rounded-2xl border-2 border-dashed border-sage-300 inline-block mx-auto">
-          <div id="qr-box" class="w-40 h-40 flex items-center justify-center"></div>
-        </div>
-
-        <p class="text-[11px] text-slate-400">bawsala-jo.com</p>
+        <button id="mini-btn" onclick="toggleMiniBreath()" class="px-4 py-2 rounded-xl bg-sage-50 text-sage-800 border border-sage-200 text-xs font-bold hover:bg-sage-100 active:scale-95 transition">
+          ابدأ 12 ثانية من الهدوء
+        </button>
       </div>
+
+      <!-- Positive Quote -->
+      <div class="bg-sand-100/80 rounded-2xl p-4 border border-sand-200/70 text-center space-y-2">
+        <p id="maint-quote" class="text-xs sm:text-sm text-slate-700 font-medium leading-relaxed">
+          «الأشياء الجميلة تنمو بهدوء.. تماماً كما نُعدّ هذه المساحة لتكون رفيقتك في كل خطوة.»
+        </p>
+        <button onclick="nextMaintQuote()" class="text-[11px] font-bold text-sage-700 hover:underline inline-flex items-center gap-1">
+          <i class="fa-solid fa-arrows-rotate"></i> رسالة أخرى
+        </button>
+      </div>
+
+      <!-- Footer -->
+      <div class="pt-1 text-center space-y-1">
+        <div class="inline-flex items-center gap-2 text-xs text-slate-500">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          <span>الحالة: تحديثات وتحسينات جارية</span>
+        </div>
+        <p class="text-[11px] text-slate-400">bawsala-jo.com • مبادرة بوصلة</p>
+      </div>
+
     </div>
+  </main>
 
-    <!-- Custom Toast Notification (No alert()) -->
-    <div id="toast-box" class="fixed bottom-20 left-1/2 -translate-x-1/2 bg-slate-800 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-50 whitespace-nowrap">
-      تم النسخ بنجاح
-    </div>
-
-  </div>
-
-  <!-- ========================================================= -->
-  <!-- INTERACTIVE JAVASCRIPT LOGIC                              -->
-  <!-- ========================================================= -->
   <script>
-    // ---------------- 1. NAVIGATION TABS ----------------
-    function switchTab(tabName) {
-      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.remove('active'));
-      document.getElementById('tab-' + tabName).classList.add('active');
-
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        btn.classList.remove('text-sage-700', 'bg-sage-50', 'font-bold');
-        btn.classList.add('text-slate-500', 'font-medium');
-      });
-      const activeNav = document.getElementById('nav-' + tabName);
-      activeNav.classList.remove('text-slate-500', 'font-medium');
-      activeNav.classList.add('text-sage-700', 'bg-sage-50', 'font-bold');
-    }
-
-    function scrollToAudio() {
-      const el = document.getElementById('audio-player-card');
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
-    }
-
-    function showToast(msg) {
-      const toast = document.getElementById('toast-box');
-      toast.textContent = msg;
-      toast.classList.remove('opacity-0');
-      setTimeout(() => toast.classList.add('opacity-0'), 2200);
-    }
-
-    function toggleQRModal(show) {
-      const modal = document.getElementById('qr-modal');
-      if (show) {
-        const box = document.getElementById('qr-box');
-        if (box && !box.hasChildNodes() && window.QRCode) {
-          new QRCode(box, { text: 'https://bawsala-jo.com/', width: 160, height: 160, colorDark: '#284337', colorLight: '#FAF8F5' });
-        }
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-      } else {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-      }
-    }
-
-    // ---------------- 2. POSITIVE MESSAGES ----------------
-    const positiveQuotes = [
-      "«لا بأس أن تبطئ خطواتك قليلاً؛ الأهم أن تواصل السير في الاتجاه الذي يمنح روحك السلام.»",
-      "«كل نفس عميق تأخذه بوعي هو رسالة طمأنينة ترسلها لعقلك وجسدك بأن كل شيء سيكون بخير.»",
-      "«الحركة بركة؛ عشر دقائق من المشي في الهواء الطلق قادرة على تغيير مزاج يومك بالكامل.»",
-      "«لا تقارن بدايتك بمواسم حصاد الآخرين؛ ازرع خطوتك اليوم بكل حب وهدوء.»",
-      "«الراحة ليست ترفاً، بل هي الوقود الذي يجعلك قادراً على العطاء من جديد.»",
-      "«تذكر دائماً: الأشياء الجميلة تنمو بهدوء، فامنح نفسك الوقت الكافي لتزهر.»",
-      "«ابتسامتك لنفسك وامتنانك للنعم الصغيرة حولك هما مفتاح الطاقة الإيجابية الحقيقية.»",
-      "«أنت أقوى مما تظن، وأهدأ مما تتصور حين تمنح نفسك مساحة للتنفس والتأمل.»"
+    const quotes = [
+      "«الأشياء الجميلة تنمو بهدوء.. تماماً كما نُعدّ هذه المساحة لتكون رفيقتك في كل خطوة.»",
+      "«خذ نفساً عميقاً الآن؛ حتى لحظات الانتظار يمكن أن تكون مساحة للسكينة.»",
+      "«نُجهّز لك مساراً أهدأ وتجربة أعمق.. شكراً لصبرك الجميل.»"
     ];
-    let currentQuoteIdx = 0;
-
-    function nextPositiveQuote() {
-      const textEl = document.getElementById('positive-quote-text');
-      const countEl = document.getElementById('quote-counter');
-      textEl.style.opacity = 0;
-      setTimeout(() => {
-        currentQuoteIdx = (currentQuoteIdx + 1) % positiveQuotes.length;
-        textEl.textContent = positiveQuotes[currentQuoteIdx];
-        countEl.textContent = `${currentQuoteIdx + 1} / ${positiveQuotes.length}`;
-        textEl.style.opacity = 1;
-      }, 220);
+    let qIdx = 0;
+    function nextMaintQuote() {
+      qIdx = (qIdx + 1) % quotes.length;
+      document.getElementById('maint-quote').textContent = quotes[qIdx];
     }
 
-    function copyCurrentQuote() {
-      const text = positiveQuotes[currentQuoteIdx];
-      const full = text + " — مبادرة بوصلة";
-      const done = () => showToast('تم نسخ الرسالة الإيجابية ✨');
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(full).then(done).catch(done);
-      } else {
-        const t = document.createElement('textarea');
-        t.value = full; document.body.appendChild(t); t.select();
-        document.execCommand('copy'); document.body.removeChild(t); done();
-      }
-    }
-
-    // ---------------- 3. GUIDED BREATHING EXERCISE ----------------
-    let breathingMode = 'balance'; // 'balance' (4-4-4) or 'deep' (4-7-8)
-    let breathingRunning = false;
-    let breathingInterval = null;
-
-    const modesConfig = {
-      balance: {
-        hint: 'شهيق من الأنف 4 ثوانٍ • حبس النفس 4 ثوانٍ • زفير بطيء 4 ثوانٍ',
-        phases: [
-          { name: 'شهيق عميق...', seconds: 4, scale: 'scale(1.55)', color: 'from-sage-500 to-tealcalm-500' },
-          { name: 'احبس النفس...', seconds: 4, scale: 'scale(1.55)', color: 'from-tealcalm-500 to-sage-600' },
-          { name: 'زفير هادئ...', seconds: 4, scale: 'scale(1.0)', color: 'from-sage-600 to-sage-700' }
-        ]
-      },
-      deep: {
-        hint: 'شهيق 4 ثوانٍ • حبس النفس 7 ثوانٍ • زفير طويل 8 ثوانٍ',
-        phases: [
-          { name: 'شهيق عميق...', seconds: 4, scale: 'scale(1.6)', color: 'from-sage-500 to-tealcalm-500' },
-          { name: 'احبس النفس...', seconds: 7, scale: 'scale(1.6)', color: 'from-tealcalm-600 to-sage-700' },
-          { name: 'زفير بطيء جداً...', seconds: 8, scale: 'scale(1.0)', color: 'from-sage-600 to-emerald-700' }
-        ]
-      }
-    };
-
-    function setBreathingMode(mode) {
-      resetBreathing();
-      breathingMode = mode;
-      document.getElementById('mode-balance').className = mode === 'balance'
-        ? 'py-2 px-3 rounded-xl text-xs font-bold bg-white text-sage-800 shadow-sm transition'
-        : 'py-2 px-3 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-800 transition';
-      document.getElementById('mode-deep').className = mode === 'deep'
-        ? 'py-2 px-3 rounded-xl text-xs font-bold bg-white text-sage-800 shadow-sm transition'
-        : 'py-2 px-3 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-800 transition';
-      document.getElementById('breath-hint').textContent = modesConfig[mode].hint;
-    }
-
-    function toggleBreathing() {
-      if (breathingRunning) {
-        resetBreathing();
+    let running = false, timer = null;
+    function toggleMiniBreath() {
+      const btn = document.getElementById('mini-btn');
+      const circle = document.getElementById('mini-circle');
+      const txt = document.getElementById('mini-text');
+      if (running) {
+        clearInterval(timer);
+        running = false;
+        circle.style.transform = 'scale(1)';
+        txt.textContent = 'تنفّس';
+        btn.textContent = 'ابدأ 12 ثانية من الهدوء';
         return;
       }
-      breathingRunning = true;
-      const startBtn = document.getElementById('breath-start-btn');
-      startBtn.innerHTML = '<i class="fa-solid fa-pause"></i> إيقاف مؤقت';
-
-      const phases = modesConfig[breathingMode].phases;
-      let phaseIndex = 0;
-      let secLeft = phases[0].seconds;
-
-      function applyPhase() {
-        const p = phases[phaseIndex];
-        const circle = document.getElementById('breath-circle');
-        document.getElementById('breath-phase').textContent = p.name;
-        document.getElementById('breath-timer').textContent = `${secLeft} ثوانٍ`;
-        circle.style.transitionDuration = `${p.seconds}s`;
-        circle.style.transform = p.scale;
-      }
-
-      applyPhase();
-      breathingInterval = setInterval(() => {
-        secLeft--;
-        if (secLeft <= 0) {
-          phaseIndex = (phaseIndex + 1) % phases.length;
-          secLeft = phases[phaseIndex].seconds;
-          applyPhase();
-        } else {
-          document.getElementById('breath-timer').textContent = `${secLeft} ثوانٍ`;
-        }
-      }, 1000);
-    }
-
-    function resetBreathing() {
-      breathingRunning = false;
-      clearInterval(breathingInterval);
-      const circle = document.getElementById('breath-circle');
-      circle.style.transitionDuration = '0.6s';
-      circle.style.transform = 'scale(1)';
-      document.getElementById('breath-phase').textContent = 'مستعد؟';
-      document.getElementById('breath-timer').textContent = 'اضغط ابدأ';
-      document.getElementById('breath-start-btn').innerHTML = '<i class="fa-solid fa-play"></i> ابدأ التمرين';
-    }
-
-    // ---------------- 4. SEPARATED PLAYER: QURAN (SECTION 1) & MUSIC (SECTION 2) ----------------
-    // أضف معرفات تلاوات القرآن الكريم هنا (القسم الأول)
-    const QURAN_IDS = ['L9fz4SJkjDs', 'XYYF0bIG4eM', 'x-Ia1yfdLbo'];
-    // أضف معرفات المقاطع الموسيقية الهادئة هنا (القسم الثاني)
-    const MUSIC_IDS = ['eUDVUZZyA0M', '1e9B31FLT-s', 'qJoFnIdB59Y', 'GxzJ2scMHoQ', 'LOMpv4P56DI', 'iNfTSAzl1nI'];
-
-    // فيديو شرح الكتاب ينتقل إلى تبويب القراءة
-    const BOOK_VIDEO_ID = null;
-    const BOOK_KEYWORDS = /48|٤٨|قانون|قوانين|قاعد|قوة|كتاب|فيلم|قاسم|laws of power|greene/i;
-    const QURAN_KEYWORDS = /قرآن|قران|سورة|تلاوة|آية|اية|مصحف|quran|surah|recitation/i;
-
-    let quranTracks = QURAN_IDS.map((id, i) => ({ id, title: 'تلاوة قرآنية ' + (i + 1), subtitle: 'القسم الأول • القرآن الكريم', category: 'quran' }));
-    let musicTracks = MUSIC_IDS.map((id, i) => ({ id, title: 'موسيقى هادئة ' + (i + 1), subtitle: 'القسم الثاني • الموسيقى الهادئة', category: 'music' }));
-    let bookTrack = null;
-
-    let activeCategory = 'quran'; // 'quran' or 'music'
-    let currentTrackIdx = 0, isAudioPlaying = false, failCount = 0;
-    let ytMain = null, ytBook = null, ytReady = false, metaReady = false;
-
-    function getActiveList() {
-      return activeCategory === 'quran' ? quranTracks : musicTracks;
-    }
-
-    function fmtTime(sec) {
-      if (!isFinite(sec) || sec <= 0) return '00:00';
-      const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = Math.floor(sec % 60);
-      return (h ? h + ':' : '') + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
-    }
-
-    async function fetchMeta(id) {
-      const u = encodeURIComponent('https://www.youtube.com/watch?v=' + id);
-      for (const ep of ['https://www.youtube.com/oembed?format=json&url=', 'https://noembed.com/embed?url=']) {
-        try {
-          const r = await fetch(ep + u);
-          if (r.ok) { const d = await r.json(); if (d && d.title) return d; }
-        } catch (e) {}
-      }
-      return null;
-    }
-
-    async function loadMeta() {
-      const combined = [...quranTracks, ...musicTracks];
-      await Promise.race([
-        Promise.all(combined.map(async t => {
-          const d = await fetchMeta(t.id);
-          if (d) {
-            t.title = d.title;
-            t.subtitle = d.author_name || (t.category === 'quran' ? 'القرآن الكريم' : 'الموسيقى الهادئة');
-          }
-        })),
-        new Promise(r => setTimeout(r, 4000))
-      ]);
-
-      // استخراج فيديو شرح الكتاب إن وُجد وإبعاده تماماً عن قوائم القرآن والموسيقى
-      bookTrack = combined.find(t => BOOK_VIDEO_ID ? t.id === BOOK_VIDEO_ID : BOOK_KEYWORDS.test(t.title)) || null;
-      const remaining = combined.filter(t => t !== bookTrack && !BOOK_KEYWORDS.test(t.title));
-
-      // إذا كان المستخدم وضع الكل في MUSIC_IDS مثلاً، نفرز أي مقطع قرآني واضح تلقائياً إلى قسم القرآن
-      const explicitQuran = remaining.filter(t => t.category === 'quran' || QURAN_KEYWORDS.test(t.title));
-      const explicitMusic = remaining.filter(t => t.category === 'music' && !QURAN_KEYWORDS.test(t.title));
-
-      quranTracks = explicitQuran;
-      musicTracks = explicitMusic;
-
-      if (quranTracks.length > 0) {
-        activeCategory = 'quran';
-      } else if (musicTracks.length > 0) {
-        activeCategory = 'music';
-      }
-      currentTrackIdx = 0;
-      updateCategoryButtons();
-    }
-
-    function updateCategoryButtons() {
-      const qBtn = document.getElementById('media-cat-quran');
-      const mBtn = document.getElementById('media-cat-music');
-      const qPanel = document.getElementById('quran-panel');
-      const mPanel = document.getElementById('music-panel');
-      const badge = document.getElementById('track-badge');
-
-      const isQuran = activeCategory === 'quran';
-      qBtn.className = isQuran
-        ? 'py-2.5 px-3 rounded-xl text-xs font-bold bg-white text-sage-800 shadow-sm transition flex items-center justify-center gap-1.5'
-        : 'py-2.5 px-3 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-800 transition flex items-center justify-center gap-1.5';
-      mBtn.className = !isQuran
-        ? 'py-2.5 px-3 rounded-xl text-xs font-bold bg-white text-tealcalm-600 shadow-sm transition flex items-center justify-center gap-1.5'
-        : 'py-2.5 px-3 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-800 transition flex items-center justify-center gap-1.5';
-
-      qPanel.classList.toggle('hidden', !isQuran);
-      mPanel.classList.toggle('hidden', isQuran);
-
-      badge.textContent = isQuran ? 'القسم الأول: القرآن الكريم' : 'القسم الثاني: الموسيقى الهادئة';
-    }
-
-    function switchMediaCategory(cat) {
-      if (activeCategory === cat) return;
-      activeCategory = cat;
-      currentTrackIdx = 0;
-      failCount = 0;
-      updateCategoryButtons();
-      renderTrackList();
-
-      const list = getActiveList();
-      if (list.length > 0) {
-        loadTrack(false);
-      } else {
-        document.getElementById('track-title').textContent = cat === 'quran'
-          ? 'لم تُضف تلاوات قرآن بعد في QURAN_IDS'
-          : 'لم تُضف مقاطع موسيقى بعد في MUSIC_IDS';
-        document.getElementById('track-subtitle').textContent = cat === 'quran'
-          ? 'أضف معرفات التلاوات داخل مصفوفة QURAN_IDS'
-          : 'أضف معرفات المقاطع الموسيقية داخل مصفوفة MUSIC_IDS';
-      }
-    }
-
-    function buildListHtml(arr, catKey) {
-      if (!arr.length) {
-        return `
-          <div class="p-4 rounded-2xl border border-dashed border-sand-300 bg-sand-50/70 text-center space-y-1">
-            <p class="text-xs font-bold text-slate-600">${catKey === 'quran' ? 'لا توجد تلاوات مضافة في قسم القرآن حالياً' : 'لا توجد مقاطع مضافة في قسم الموسيقى حالياً'}</p>
-            <p class="text-[11px] text-slate-400">${catKey === 'quran' ? 'أضف روابط/معرفات القرآن في QURAN_IDS داخل الكود' : 'أضف روابط/معرفات الموسيقى الهادئة في MUSIC_IDS داخل الكود'}</p>
-          </div>`;
-      }
-      return arr.map((t, idx) => {
-        const sel = activeCategory === catKey && idx === currentTrackIdx;
-        const activeBorder = catKey === 'quran' ? 'border-sage-500 bg-sage-50/80' : 'border-tealcalm-500 bg-teal-50/60';
-        return `
-          <button type="button" onclick="selectAudioTrack('${catKey}', ${idx})" class="w-full p-2.5 rounded-2xl border ${sel ? activeBorder : 'border-sand-200 bg-sand-50/40 hover:bg-sand-100'} flex items-center gap-3 text-right transition">
-            <span class="relative w-14 h-10 rounded-lg overflow-hidden shrink-0 bg-sand-200">
-              <img src="https://i.ytimg.com/vi/${t.id}/default.jpg" alt="" loading="lazy" class="w-full h-full object-cover">
-              ${sel && isAudioPlaying ? '<span class="absolute inset-0 bg-sage-800/60 text-white flex items-center justify-center text-xs"><i class="fa-solid fa-volume-high"></i></span>' : ''}
-            </span>
-            <span class="min-w-0 flex-1">
-              <span class="block font-bold text-xs text-slate-800 line-clamp-2">${t.title}</span>
-              <span class="block text-[11px] text-slate-500 truncate">${t.subtitle}</span>
-            </span>
-          </button>`;
-      }).join('');
-    }
-
-    function renderTrackList() {
-      document.getElementById('quran-count-badge').textContent = `${quranTracks.length} تلاوة`;
-      document.getElementById('music-count-badge').textContent = `${musicTracks.length} مقطع`;
-      document.getElementById('quran-track-list').innerHTML = buildListHtml(quranTracks, 'quran');
-      document.getElementById('music-track-list').innerHTML = buildListHtml(musicTracks, 'music');
-    }
-
-    function updateTrackHeader() {
-      const list = getActiveList();
-      const t = list[currentTrackIdx];
-      updateCategoryButtons();
-      if (!t) return;
-      document.getElementById('track-title').textContent = t.title;
-      document.getElementById('track-subtitle').textContent = t.subtitle;
-    }
-
-    function loadTrack(autoplay) {
-      const list = getActiveList();
-      const t = list[currentTrackIdx];
-      updateTrackHeader();
-      renderTrackList();
-      if (!t || !ytMain || !ytMain.loadVideoById) return;
-      if (autoplay) ytMain.loadVideoById(t.id); else ytMain.cueVideoById(t.id);
-    }
-
-    function selectAudioTrack(catKey, idx) {
-      activeCategory = catKey;
-      currentTrackIdx = idx;
-      failCount = 0;
-      loadTrack(true);
-    }
-
-    function nextTrack() {
-      const list = getActiveList();
-      if (!list.length) return;
-      currentTrackIdx = (currentTrackIdx + 1) % list.length;
-      loadTrack(true);
-    }
-
-    function prevTrack() {
-      const list = getActiveList();
-      if (!list.length) return;
-      currentTrackIdx = (currentTrackIdx - 1 + list.length) % list.length;
-      loadTrack(true);
-    }
-
-    function toggleAudioPlay() {
-      if (!getActiveList().length) {
-        showToast('لا توجد مقاطع في هذا القسم حالياً');
-        return;
-      }
-      if (!ytMain || !ytMain.getPlayerState) { showToast('جارٍ تحميل المشغّل...'); return; }
-      if (ytMain.getPlayerState() === 1) ytMain.pauseVideo(); else ytMain.playVideo();
-    }
-
-    function seekAudio(v) {
-      if (ytMain && ytMain.getDuration) ytMain.seekTo((v / 1000) * ytMain.getDuration(), true);
-    }
-
-    function setAudioVolume(v) {
-      if (ytMain && ytMain.setVolume) ytMain.setVolume(+v);
-      if (ytBook && ytBook.setVolume) ytBook.setVolume(+v);
-    }
-
-    function onMainState(e) {
-      if (e.data === 1) {
-        failCount = 0;
-        isAudioPlaying = true;
-        if (ytBook && ytBook.pauseVideo) ytBook.pauseVideo();
-        document.getElementById('main-play-btn').innerHTML = '<i class="fa-solid fa-pause"></i>';
-      } else if (e.data === 2 || e.data === 0) {
-        isAudioPlaying = false;
-        document.getElementById('main-play-btn').innerHTML = '<i class="fa-solid fa-play ml-0.5"></i>';
-        if (e.data === 0) nextTrack();
-      }
-      renderTrackList();
-    }
-
-    function onMainError() {
-      const list = getActiveList();
-      showToast('هذا المقطع غير متاح للتشغيل داخل الموقع');
-      if (list.length > 0 && ++failCount < list.length) nextTrack();
-    }
-
-    function initPlayers() {
-      if (!ytReady || !metaReady || ytMain) return;
-      const vars = { playsinline: 1, rel: 0, modestbranding: 1 };
-      if (location.protocol.startsWith('http')) vars.origin = location.origin;
-      const common = { width: '100%', height: '100%', host: 'https://www.youtube-nocookie.com', playerVars: vars };
-
-      const initialList = getActiveList();
-      const firstId = initialList.length ? initialList[0].id : (bookTrack ? bookTrack.id : 'eUDVUZZyA0M');
-
-      currentTrackIdx = 0;
-      updateTrackHeader();
-      renderTrackList();
-      ytMain = new YT.Player('yt-main', Object.assign({ videoId: firstId, events: { onStateChange: onMainState, onError: onMainError } }, common));
-      if (bookTrack) {
-        document.getElementById('book-video-wrap').classList.remove('hidden');
-        document.getElementById('book-video-title').textContent = bookTrack.title;
-        ytBook = new YT.Player('yt-book', Object.assign({ videoId: bookTrack.id, events: {
-          onStateChange: e => { if (e.data === 1 && ytMain && ytMain.pauseVideo) ytMain.pauseVideo(); }
-        } }, common));
-      }
-    }
-
-    // progress bar + time (YouTube API has no "timeupdate" event, so we poll lightly)
-    setInterval(() => {
-      if (!ytMain || !ytMain.getCurrentTime || !isAudioPlaying) return;
-      const cur = ytMain.getCurrentTime(), dur = ytMain.getDuration();
-      document.getElementById('audio-current-time').textContent = fmtTime(cur);
-      document.getElementById('audio-duration').textContent = fmtTime(dur);
-      if (dur > 0) document.getElementById('audio-seek').value = (cur / dur) * 1000;
-    }, 500);
-
-    window.onYouTubeIframeAPIReady = () => { ytReady = true; initPlayers(); };
-    (function () { const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s); })();
-    loadMeta().then(() => { metaReady = true; initPlayers(); renderTrackList(); updateTrackHeader(); });
-
-    // ---------------- 5. BOOK READING & LISTENING (48 LAWS) ----------------
-    const bookChapters = [
-      {
-        title: 'القاعدة 1: احترم مقام من هم أعلى منك خبرة',
-        body: 'في بيئة العمل والحياة، الذكاء الاجتماعي يعني أن تبرز مهاراتك دون أن تشعر الآخرين بالتهديد أو الانتقاص. عندما تمنح من حولك التقدير المستحق وتشاركهم النجاح، فإنك تبني جسوراً من الثقة وتفتح لنفسك أبواب التعاون والنمو المستمر بهدوء وحكمة.',
-        takeaway: 'خلاصة بوصلة: تواضعك مع إنجازك يزيدك قوة واحتراماً في قلوب الناس.'
-      },
-      {
-        title: 'القاعدة 4: قل دائماً أقل مما هو ضروري',
-        body: 'الإصغاء العميق يمنحك فهماً أوسع للمواقف ويجنبك التسرع في ردود الفعل. كلما كان كلامك موزوناً وهادئاً، زاد أثره وقيمته لدى المستمعين، وشعرت بصفاء ذهني أكبر بعيداً عن ضجيج الجدال غير المثمر.',
-        takeaway: 'خلاصة بوصلة: الهدوء وحسن الاستماع يمنحانك وضوحاً في الرؤية وطمأنينة في النفس.'
-      },
-      {
-        title: 'القاعدة 9: انتصر بأفعالك لا بكثرة الجدال',
-        body: 'الجدال الطويل يستنزف طاقتك الإيجابية دون أن يغير القناعات غالباً. بدلاً من استهلاك وقتك في إقناع الآخرين بالكلام، دع نتائجك الهادئة، والتزامك، وأخلاقك الإيجابية تتحدث نيابة عنك بكل ثقة.',
-        takeaway: 'خلاصة بوصلة: وفّر طاقتك للعمل المثمر، فالأفعال أبلغ أثراً من الكلمات.'
-      }
-    ];
-
-    let currentChapter = 0;
-    let readerFontSize = 14;
-    let speechRate = 1.0;
-    let isSpeaking = false;
-
-    function setBookMode(mode) {
-      window.speechSynthesis && window.speechSynthesis.cancel();
-      isSpeaking = false;
-      document.getElementById('tts-play-btn').innerHTML = '<i class="fa-solid fa-play"></i> استمع الآن';
-
-      document.getElementById('book-mode-read').className = mode === 'read'
-        ? 'py-2 px-3 rounded-xl text-xs font-bold bg-white text-sage-800 shadow-sm transition flex items-center justify-center gap-1.5'
-        : 'py-2 px-3 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-800 transition flex items-center justify-center gap-1.5';
-      document.getElementById('book-mode-listen').className = mode === 'listen'
-        ? 'py-2 px-3 rounded-xl text-xs font-bold bg-white text-sage-800 shadow-sm transition flex items-center justify-center gap-1.5'
-        : 'py-2 px-3 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-800 transition flex items-center justify-center gap-1.5';
-
-      document.getElementById('book-read-view').classList.toggle('hidden', mode !== 'read');
-      document.getElementById('book-listen-view').classList.toggle('hidden', mode !== 'listen');
-    }
-
-    function selectChapter(idx) {
-      currentChapter = idx;
-      window.speechSynthesis && window.speechSynthesis.cancel();
-      isSpeaking = false;
-      document.getElementById('tts-play-btn').innerHTML = '<i class="fa-solid fa-play"></i> استمع الآن';
-
-      document.querySelectorAll('.chap-btn').forEach((btn, i) => {
-        btn.className = i === idx
-          ? 'chap-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-sage-600 text-white transition'
-          : 'chap-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-sand-100 text-slate-700 hover:bg-sand-200 transition';
-      });
-
-      const ch = bookChapters[idx];
-      document.getElementById('chapter-title').textContent = ch.title;
-      document.getElementById('chapter-body').textContent = ch.body;
-      document.getElementById('chapter-takeaway').innerHTML = `<strong>${ch.takeaway.split(':')[0]}:</strong>${ch.takeaway.split(':')[1]}`;
-      document.getElementById('audio-book-title').textContent = ch.title;
-    }
-
-    function changeReaderFont(delta) {
-      readerFontSize = Math.min(20, Math.max(12, readerFontSize + delta));
-      document.getElementById('chapter-body').style.fontSize = `${readerFontSize}px`;
-    }
-
-    function toggleBookSpeech() {
-      if (!('speechSynthesis' in window)) {
-        showToast('القارئ الصوتي غير مدعوم في هذا المتصفح');
-        return;
-      }
-      if (isSpeaking) {
-        window.speechSynthesis.cancel();
-        isSpeaking = false;
-        document.getElementById('tts-play-btn').innerHTML = '<i class="fa-solid fa-play"></i> استمع الآن';
-        return;
-      }
-      const ch = bookChapters[currentChapter];
-      const utterance = new SpeechSynthesisUtterance(`${ch.title}. ${ch.body}. ${ch.takeaway}`);
-      utterance.lang = 'ar-SA';
-      utterance.rate = speechRate;
-      utterance.onend = () => {
-        isSpeaking = false;
-        document.getElementById('tts-play-btn').innerHTML = '<i class="fa-solid fa-play"></i> استمع الآن';
+      running = true;
+      btn.textContent = 'إيقاف';
+      const steps = [
+        { label: 'شهيق..', scale: 'scale(1.45)' },
+        { label: 'احبس..', scale: 'scale(1.45)' },
+        { label: 'زفير..', scale: 'scale(1.0)' }
+      ];
+      let i = 0;
+      const runStep = () => {
+        txt.textContent = steps[i].label;
+        circle.style.transform = steps[i].scale;
+        i = (i + 1) % steps.length;
       };
-      window.speechSynthesis.speak(utterance);
-      isSpeaking = true;
-      document.getElementById('tts-play-btn').innerHTML = '<i class="fa-solid fa-stop"></i> إيقاف الصوت';
+      runStep();
+      timer = setInterval(runStep, 4000);
     }
-
-    function cycleSpeechRate() {
-      speechRate = speechRate === 1.0 ? 1.25 : 1.0;
-      document.getElementById('tts-rate-btn').textContent = `السرعة: ${speechRate.toFixed(2).replace('.00', '.0')}x`;
-    }
-
-    // ---------------- 6. 2KM TRAIL (A -> B) & STOPWATCH ----------------
-    const checkpoints = [
-      { dist: '0.0 كم', pct: '8%', title: 'نقطة البداية (A) - الانطلاق بطاقة إيجابية', desc: 'افرد كتفيك، خذ نفساً عميقاً، واترك هموم اليوم خلفك. استمتع بكل خطوة أو دورة عجلة في هذا المسار.' },
-      { dist: '0.5 كم', pct: '28%', title: 'محطة 500 متر - إيقاع التنفس المنتظم', desc: 'رائع! لقد قطعت ربع المسافة. حافظ على وتيرة مريحة واجعل تنفسك متناغماً مع حركتك.' },
-      { dist: '1.0 كم', pct: '50%', title: 'منتصف المسار - نقطة التوازن والصفاء', desc: 'أنت الآن في منتصف المسار تماماً! تأمل الطبيعة من حولك واشعر بتدفق النشاط في جسدك.' },
-      { dist: '1.5 كم', pct: '75%', title: 'محطة 1.5 كم - دفعة الطاقة الأخيرة', desc: 'بقي القليل فقط للوصول إلى نقطة النهاية (B). ابتسم، فأنت تمنح صحتك ونفسيتك هدية رائعة.' },
-      { dist: '2.0 كم', pct: '100%', title: 'نقطة النهاية (B) - إنجاز رائع!', desc: 'مبارك إتمامك مسار الـ 2 كم! يمكنك الآن الانتقال لقسم «الراحة والصوت» لعمل تمرين تهدئة واسترخاء.' }
-    ];
-
-    let trailSeconds = 0;
-    let trailTimerRunning = false;
-    let trailInterval = null;
-
-    function setTrailActivity(type) {
-      document.getElementById('act-walk').className = type === 'walk'
-        ? 'p-3 rounded-2xl border-2 border-sage-600 bg-sage-50 text-sage-800 flex items-center justify-center gap-2 font-bold text-xs transition'
-        : 'p-3 rounded-2xl border-2 border-sand-200 bg-white text-slate-600 flex items-center justify-center gap-2 font-bold text-xs hover:border-sage-300 transition';
-      document.getElementById('act-bike').className = type === 'bike'
-        ? 'p-3 rounded-2xl border-2 border-sage-600 bg-sage-50 text-sage-800 flex items-center justify-center gap-2 font-bold text-xs transition'
-        : 'p-3 rounded-2xl border-2 border-sand-200 bg-white text-slate-600 flex items-center justify-center gap-2 font-bold text-xs hover:border-sage-300 transition';
-      showToast(type === 'walk' ? 'تم اختيار وضع: المشي 🚶‍♂️' : 'تم اختيار وضع: ركوب الدراجة 🚴‍♂️');
-    }
-
-    function toggleTrailTimer() {
-      const btn = document.getElementById('trail-timer-btn');
-      if (trailTimerRunning) {
-        clearInterval(trailInterval);
-        trailTimerRunning = false;
-        btn.innerHTML = '<i class="fa-solid fa-play"></i> متابعة';
-      } else {
-        trailTimerRunning = true;
-        btn.innerHTML = '<i class="fa-solid fa-pause"></i> إيقاف';
-        trailInterval = setInterval(() => {
-          trailSeconds++;
-          const m = String(Math.floor(trailSeconds / 60)).padStart(2, '0');
-          const s = String(trailSeconds % 60).padStart(2, '0');
-          document.getElementById('trail-stopwatch').textContent = `${m}:${s}`;
-        }, 1000);
-      }
-    }
-
-    function resetTrailTimer() {
-      clearInterval(trailInterval);
-      trailTimerRunning = false;
-      trailSeconds = 0;
-      document.getElementById('trail-stopwatch').textContent = '00:00';
-      document.getElementById('trail-timer-btn').innerHTML = '<i class="fa-solid fa-play"></i> ابدأ';
-    }
-
-    function selectCheckpoint(idx) {
-      const cp = checkpoints[idx];
-      document.getElementById('trail-progress-fill').style.width = cp.pct;
-      document.getElementById('selected-km-label').textContent = cp.dist;
-      document.getElementById('cp-title').textContent = cp.title;
-      document.getElementById('cp-dist').textContent = cp.dist;
-      document.getElementById('cp-desc').textContent = cp.desc;
-
-      document.querySelectorAll('.cp-dot').forEach((dot, i) => {
-        if (i <= idx) {
-          dot.className = 'cp-dot w-8 h-8 rounded-full bg-sage-600 text-white font-bold text-xs flex items-center justify-center shadow ring-4 ring-white transition';
-        } else {
-          dot.className = 'cp-dot w-8 h-8 rounded-full bg-white border-2 border-sand-300 text-slate-600 font-bold text-[11px] flex items-center justify-center shadow-sm transition';
-        }
-      });
-    }
-
-    // Initialize default track list on load
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleQRModal(false); });
-    window.addEventListener('DOMContentLoaded', () => {
-      renderTrackList();
-    });
   </script>
 </body>
 </html>
